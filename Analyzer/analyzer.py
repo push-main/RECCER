@@ -69,7 +69,7 @@ class ProductSentimentAggregator:
         for product in targets:
             snippet = get_snippet_near_product(text, product)
             score = self.get_sentiment_score(snippet)
-            self.products[product.strip().lower()].append(score)
+            self.products[product.strip().lower()].append((snippet,score))
 
     def process_thread(self, top_comment):
         if not hasattr(top_comment, 'body'):
@@ -92,11 +92,14 @@ class ProductSentimentAggregator:
 
 
 
-    def get_ranked_products(self):
+    def get_ranked_products(self, num_snippets=3):
         results = {}
-        for product, scores in self.products.items():
-            if not scores:
+        for product, entries in self.products.items():
+            if not entries:
                 continue
+            
+            # entries now should be tuples: (text, score)
+            scores = [score for _, score in entries]
             avg = sum(scores) / len(scores)
             mentions = len(scores)
 
@@ -106,17 +109,21 @@ class ProductSentimentAggregator:
 
             # ✅ New scoring formula: score = sentiment * log(1 + mentions)
             score = round(avg * math.log(1 + mentions), 3)
-
-            # Optionally skip score ≤ 0 if needed
             if score <= 0:
                 continue
+
+            # Grab up to num_snippets comments for presentation
+            snippets = [text for text, _ in entries][:num_snippets]
 
             results[product] = {
                 "mentions": mentions,
                 "avg_sentiment": round(avg, 3),
-                "score": score
+                "score": score,
+                "snippets": snippets  # new key with example comments
             }
 
+        # Sort by score descending
         return dict(sorted(results.items(), key=lambda x: x[1]["score"], reverse=True))
+
 
 

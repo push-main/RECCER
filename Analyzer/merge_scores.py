@@ -27,10 +27,13 @@ def merge_sources(reddit_data, youtube_data, reddit_weight=0.6, youtube_weight=0
         else:
             avg_sentiment = 0
 
+        snippets = (r.get("snippets") or []) + (y.get("snippets") or [])
+
         merged[product] = {
             "mentions": total_mentions,
             "avg_sentiment": avg_sentiment,
-            "score": final_score
+            "score": final_score,
+            "snippets": snippets[:3],
         }
 
     # Sort by final score

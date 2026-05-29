@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, request, render_template
 from query_builder import generate_queries
 from reddit_scrape import fetch_reddit_threads_threaded
@@ -50,9 +52,16 @@ def recommend():
     merged = merge_sources(reddit_results, youtube_results)
 
     filtered = {k: v for k, v in merged.items() if v["score"] > 0}
-  
-    return render_template("results.html", results=filtered)
+
+    return render_template(
+        "results.html",
+        results=filtered,
+        filters=filters,
+        result_count=len(filtered),
+    )
+
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    debug = os.getenv("FLASK_DEBUG", "false").lower() in ("1", "true", "yes")
+    app.run(debug=debug)
     

@@ -1,5 +1,5 @@
 import concurrent.futures
-from testy import get_reddit_client
+from reddit_client import get_reddit_client
 import time
 
 reddit = get_reddit_client()

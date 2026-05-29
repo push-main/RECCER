@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Recc{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        accent: { 500: '#f472b6', 600: '#ec4899' },
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .hero-gradient {
+            background: linear-gradient(135deg, #312e81 0%, #4f46e5 45%, #7c3aed 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+        }
+        .card-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -12px rgba(79, 70, 229, 0.18);
+        }
+        #loading-overlay {
+            transition: opacity 0.25s ease;
+        }
+        #loading-overlay.hidden-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.08); opacity: 0.15; }
+        }
+        .pulse-ring { animation: pulse-ring 2s ease-in-out infinite; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+    <nav class="border-b border-slate-200/80 bg-white/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-bold text-lg tracking-tight">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white text-sm">R</span>
+                <span>Recc<span class="text-accent-500">.</span></span>
+            </a>
+            <span class="text-xs text-slate-500 hidden sm:inline">Reddit + YouTube sentiment</span>
+        </div>
+    </nav>
+
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-sm text-slate-500">
+            Built with RoBERTa sentiment · Product mentions from community discussions
+        </div>
+    </footer>
+
+    <script>feather.replace();</script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

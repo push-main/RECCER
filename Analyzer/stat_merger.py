@@ -14,8 +14,11 @@ def merge_product_stats(accum, new_data):
             # Recalculate score
             score = round(avg_sent * n_mentions, 3)
 
+            snippets = (a.get("snippets") or []) + (stats.get("snippets") or [])
+
             accum[product] = {
                 "mentions": n_mentions,
                 "avg_sentiment": round(avg_sent, 3),
-                "score": score
+                "score": score,
+                "snippets": snippets[:3],
             }
